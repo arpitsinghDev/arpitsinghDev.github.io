@@ -1,6 +1,20 @@
 /* Utility animations & bottom section enhancements */
 
-.reveal-delayed-1 { transition-delay: 0.1s; }
-.reveal-delayed-2 { transition-delay: 0.2s; }
-.reveal-delayed-3 { transition-delay: 0.3s; }
-.reveal-delayed-4 { transition-delay: 0.4s; }
+.reveal-delayed-1 { transition-delay: 0.08s; }
+.reveal-delayed-2 { transition-delay: 0.16s; }
+.reveal-delayed-3 { transition-delay: 0.24s; }
+.reveal-delayed-4 { transition-delay: 0.32s; }
+
+/* Submit Button Loading Spinner */
+.btn-spinner {
+	width: 16px;
+	height: 16px;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #ffffff;
+	border-radius: 50%;
+	animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}

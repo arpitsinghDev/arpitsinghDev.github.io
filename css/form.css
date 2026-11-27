@@ -1,5 +1,26 @@
 /* Form specific auxiliary styles */
 
-.contact-form .form-input:valid {
-	border-color: rgba(16, 185, 129, 0.4);
+.form-group .input-focus-border {
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 0;
+	height: 2px;
+	background: var(--gradient-primary);
+	border-radius: var(--radius-full);
+	transform: translateX(-50%);
+	transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+	pointer-events: none;
+}
+
+.form-group .form-input:focus + .input-focus-border {
+	width: calc(100% - 16px);
+}
+
+.contact-form .form-input:not(:placeholder-shown):valid {
+	border-color: rgba(16, 185, 129, 0.45);
+}
+
+.contact-form .form-input:not(:placeholder-shown):invalid {
+	border-color: rgba(244, 63, 94, 0.5);
 }

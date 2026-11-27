@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="violet">
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Arpit Singh Rajput | Full Stack Developer & AI Solutions Engineer</title>
-	<meta name="title" content="Arpit Singh Rajput | Full Stack & AI Developer Portfolio">
+	<title>Arpit Singh Rajput | Full Stack Developer &amp; AI Solutions Engineer</title>
+	<meta name="title" content="Arpit Singh Rajput | Full Stack &amp; AI Developer Portfolio">
 	<meta name="description"
 		content="Portfolio of Arpit Singh Rajput, a Full Stack Developer specializing in MERN Stack, Angular, Laravel, Mobile (Ionic/React Native), LLMs, RAG, and AI features.">
 	<meta name="keywords"
 		content="Arpit Singh Rajput, Arpit Singh, Full Stack Developer, MERN Stack, Techbot, React.js, Node.js, Angular, Ionic, React Native, LLM, RAG, Laravel, PHP, Mobile Developer, Portfolio">
 	<meta name="author" content="Arpit Singh Rajput">
 	<meta name="robots" content="index, follow">
+	<meta name="theme-color" content="#07090e">
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website">
@@ -19,7 +20,7 @@
 	<meta property="og:title" content="Arpit Singh Rajput | Full Stack Developer">
 	<meta property="og:description"
 		content="Creating scalable web applications, cross-platform mobile apps, enterprise systems, and AI-powered (LLM/RAG) solutions.">
-	<meta property="og:image" content="assets/ASR.png">
+	<meta property="og:image" content="https://arpitsinghdev.github.io/assets/ASR.png">
 
 	<!-- Favicon -->
 	<link rel="icon" href="assets/ASR.png" type="image/png">
@@ -28,7 +29,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
-		href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
 		rel="stylesheet">
 
 	<!-- Stylesheets -->
@@ -38,20 +39,28 @@
 </head>
 
 <body>
+	<!-- Top Scroll Progress Bar -->
+	<div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
+
+	<!-- Ambient Aurora & Subtle Grid Background -->
+	<div class="ambient-bg" aria-hidden="true">
+		<div class="aurora-orb orb-1"></div>
+		<div class="aurora-orb orb-2"></div>
+		<div class="aurora-orb orb-3"></div>
+		<div class="grid-overlay"></div>
+	</div>
+
+	<!-- Mobile Menu Backdrop -->
+	<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+
 	<!-- Navigation -->
 	<header class="header-nav">
-		<nav class="navbar" id="navbar">
+		<nav class="navbar" id="navbar" aria-label="Primary Navigation">
 			<div class="nav-container">
 				<a href="#home" class="nav-brand">
 					<img src="assets/ASR.png" alt="ASR Logo" class="brand-logo">
 					<span class="brand-name">Arpit<span class="highlight">Dev</span></span>
 				</a>
-
-				<button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
-					<span class="hamburger-bar"></span>
-					<span class="hamburger-bar"></span>
-					<span class="hamburger-bar"></span>
-				</button>
 
 				<ul class="nav-menu" id="nav-menu">
 					<li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
@@ -61,9 +70,32 @@
 					<li class="nav-item"><a href="#works" class="nav-link">Works</a></li>
 					<li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
 					<li class="nav-item nav-cta-item">
-						<a href="#contact" class="btn btn-sm btn-primary">Hire Me</a>
+						<a href="#contact" class="btn btn-sm btn-primary nav-cta-btn">Hire Me</a>
 					</li>
 				</ul>
+
+				<div class="nav-utilities">
+					<button type="button" class="nav-icon-btn" id="cmdTrigger" aria-label="Open quick command menu"
+						title="Quick Navigation (Cmd/Ctrl + K)">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<circle cx="11" cy="11" r="8" />
+							<path d="M21 21l-4.35-4.35" />
+						</svg>
+						<kbd class="kbd-hint">⌘K</kbd>
+					</button>
+
+					<button type="button" class="nav-icon-btn theme-cycle-btn" id="themeToggle"
+						aria-label="Switch accent theme" title="Switch Accent Palette">
+						<span class="theme-swatch" aria-hidden="true"></span>
+					</button>
+
+					<button type="button" class="mobile-toggle" id="mobile-toggle"
+						aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+						<span class="hamburger-bar"></span>
+						<span class="hamburger-bar"></span>
+						<span class="hamburger-bar"></span>
+					</button>
+				</div>
 			</div>
 		</nav>
 	</header>
@@ -74,67 +106,198 @@
 		<div class="hero-overlay"></div>
 
 		<div class="hero-content container">
-			<div class="hero-badge reveal">
-				<span class="pulse-dot"></span>
-				<span>Full Stack Developer @ Techbot Pvt. Ltd.</span>
-			</div>
+			<div class="hero-grid">
+				<!-- Hero Intro Column -->
+				<div class="hero-intro">
+					<div class="hero-badge reveal active">
+						<span class="pulse-dot"></span>
+						<span>Full Stack Developer @ Techbot Pvt. Ltd.</span>
+					</div>
 
-			<h1 class="hero-title reveal">
-				Hi, I'm <span class="gradient-text">Arpit Singh Rajput</span>
-			</h1>
+					<h1 class="hero-title reveal active">
+						Hi, I'm <span class="gradient-text">Arpit Singh Rajput</span>
+					</h1>
 
-			<div class="hero-role-wrapper reveal">
-				<span class="role-prefix">I build </span>
-				<span id="typewriter" class="typewriter-text"></span>
-				<span class="cursor">|</span>
-			</div>
+					<div class="hero-role-wrapper reveal active">
+						<span class="role-prefix">I build </span>
+						<span id="typewriter" class="typewriter-text"></span>
+						<span class="cursor" aria-hidden="true">|</span>
+					</div>
 
-			<p class="hero-description reveal">
-				Versatile Full Stack Developer crafting scalable MERN & Angular web applications, cross-platform mobile apps (Ionic/React Native), 
-				enterprise REST APIs, and cutting-edge AI features (LLMs & RAG).
-			</p>
+					<p class="hero-description reveal active">
+						Versatile Full Stack Developer crafting scalable MERN &amp; Angular web applications,
+						cross-platform mobile apps (Ionic/React Native), enterprise REST APIs, and cutting-edge AI
+						features (LLMs &amp; RAG).
+					</p>
 
-			<div class="hero-actions reveal">
-				<a href="#works" class="btn btn-primary btn-glow">
-					<span>Explore Works</span>
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<path d="M5 12h14M12 5l7 7-7 7" />
-					</svg>
-				</a>
-				<a href="#contact" class="btn btn-glass">Get In Touch</a>
-				<a href="assets/ARPIT_RESUME.pdf" download="Arpit_Resume.pdf" class="btn btn-outline">
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-					</svg>
-					<span>CV</span>
-				</a>
-			</div>
+					<div class="hero-actions reveal active">
+						<a href="#works" class="btn btn-primary btn-glow">
+							<span>Explore Works</span>
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2">
+								<path d="M5 12h14M12 5l7 7-7 7" />
+							</svg>
+						</a>
+						<a href="#contact" class="btn btn-glass">Get In Touch</a>
+						<a href="assets/ARPIT_RESUME.pdf" download="Arpit_Resume.pdf" class="btn btn-outline">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2">
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+							</svg>
+							<span>CV</span>
+						</a>
+					</div>
 
-			<div class="hero-socials reveal">
-				<a href="https://github.com/arpitsinghDev" target="_blank" rel="noopener" aria-label="GitHub Profile"
-					class="social-icon">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-						<path
-							d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-					</svg>
-				</a>
-				<a href="mailto:arpitsinghrajput34@gmail.com" aria-label="Send Email" class="social-icon">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-						<polyline points="22,6 12,13 2,6" />
-					</svg>
-				</a>
+					<div class="hero-socials reveal active">
+						<a href="https://github.com/arpitsinghDev" target="_blank" rel="noopener noreferrer"
+							aria-label="GitHub Profile" class="social-icon" title="GitHub">
+							<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+								<path
+									d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+							</svg>
+						</a>
+						<a href="mailto:arpitsinghrajput34@gmail.com" aria-label="Send Email" class="social-icon"
+							title="Send Email">
+							<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2">
+								<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+								<polyline points="22,6 12,13 2,6" />
+							</svg>
+						</a>
+						<button type="button" class="copy-email-pill" data-copy-email="arpitsinghrajput34@gmail.com"
+							aria-label="Copy email address">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2">
+								<rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+								<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+							</svg>
+							<span>Copy Email</span>
+						</button>
+					</div>
+				</div>
+
+				<!-- Hero Interactive Code Showcase Card -->
+				<div class="hero-visual reveal active">
+					<div class="floating-chip chip-top" aria-hidden="true">
+						<span class="chip-dot cyan"></span>
+						<span>LLMs &amp; RAG Ready</span>
+					</div>
+
+					<div class="code-window glass-card" id="heroCodeWindow">
+						<div class="code-window-header">
+							<div class="window-dots" aria-hidden="true">
+								<span class="dot dot-red"></span>
+								<span class="dot dot-yellow"></span>
+								<span class="dot dot-green"></span>
+							</div>
+							<div class="code-tabs" role="tablist" aria-label="Developer profile code tabs">
+								<button type="button" class="code-tab active" role="tab" aria-selected="true"
+									data-code-tab="profile">arpit.config.ts</button>
+								<button type="button" class="code-tab" role="tab" aria-selected="false"
+									data-code-tab="stack">stack.json</button>
+								<button type="button" class="code-tab" role="tab" aria-selected="false"
+									data-code-tab="ai">ai-rag.ts</button>
+							</div>
+							<span class="code-live-status">
+								<span class="pulse-dot mini"></span>
+								<span>Live</span>
+							</span>
+						</div>
+
+						<div class="code-window-body">
+							<div class="code-panel active" data-code-panel="profile" role="tabpanel">
+<pre><code><span class="ln">01</span><span class="ck">const</span> <span class="cv">engineer</span> = {
+<span class="ln">02</span>  <span class="cp">name</span>: <span class="cs">"Arpit Singh Rajput"</span>,
+<span class="ln">03</span>  <span class="cp">role</span>: <span class="cs">"Full Stack &amp; AI Developer"</span>,
+<span class="ln">04</span>  <span class="cp">company</span>: <span class="cs">"Techbot Pvt. Ltd."</span>,
+<span class="ln">05</span>  <span class="cp">experience</span>: <span class="cs">"6+ Years"</span>,
+<span class="ln">06</span>  <span class="cp">location</span>: <span class="cs">"Jabalpur, India (Remote)"</span>,
+<span class="ln">07</span>  <span class="cp">focus</span>: [<span class="cs">"MERN"</span>, <span class="cs">"Mobile"</span>, <span class="cs">"LLMs"</span>, <span class="cs">"RAG"</span>],
+<span class="ln">08</span>  <span class="cp">openToImpact</span>: <span class="cb">true</span>
+<span class="ln">09</span>};
+<span class="ln">10</span><span class="ck">export default</span> <span class="cv">engineer</span>;</code></pre>
+							</div>
+
+							<div class="code-panel" data-code-panel="stack" role="tabpanel" hidden>
+<pre><code><span class="ln">01</span>{
+<span class="ln">02</span>  <span class="cp">"frontend"</span>: [<span class="cs">"React"</span>, <span class="cs">"Angular"</span>, <span class="cs">"Next.js"</span>],
+<span class="ln">03</span>  <span class="cp">"backend"</span>: [<span class="cs">"Node.js"</span>, <span class="cs">"Express"</span>, <span class="cs">"Laravel"</span>],
+<span class="ln">04</span>  <span class="cp">"mobile"</span>: [<span class="cs">"React Native"</span>, <span class="cs">"Ionic"</span>],
+<span class="ln">05</span>  <span class="cp">"databases"</span>: [<span class="cs">"MongoDB"</span>, <span class="cs">"PostgreSQL"</span>, <span class="cs">"MySQL"</span>],
+<span class="ln">06</span>  <span class="cp">"cloud"</span>: [<span class="cs">"Firebase"</span>, <span class="cs">"Play Billing"</span>],
+<span class="ln">07</span>  <span class="cp">"cert"</span>: <span class="cs">"RedHat RHCSA"</span>
+<span class="ln">08</span>}</code></pre>
+							</div>
+
+							<div class="code-panel" data-code-panel="ai" role="tabpanel" hidden>
+<pre><code><span class="ln">01</span><span class="ck">async function</span> <span class="cf">buildAISolution</span>(<span class="cv">query</span>: <span class="ct">string</span>) {
+<span class="ln">02</span>  <span class="ck">const</span> <span class="cv">context</span> = <span class="ck">await</span> <span class="cf">retrieveVectors</span>(<span class="cv">query</span>);
+<span class="ln">03</span>  <span class="ck">const</span> <span class="cv">prompt</span> = <span class="cf">composePrompt</span>(<span class="cv">context</span>, <span class="cv">query</span>);
+<span class="ln">04</span>  <span class="ck">return</span> <span class="cf">llm.generate</span>({
+<span class="ln">05</span>    <span class="cp">grounded</span>: <span class="cb">true</span>,
+<span class="ln">06</span>    <span class="cp">latency</span>: <span class="cs">"low"</span>,
+<span class="ln">07</span>    <span class="cp">scalable</span>: <span class="cb">true</span>
+<span class="ln">08</span>  });
+<span class="ln">09</span>}</code></pre>
+							</div>
+						</div>
+
+						<div class="code-window-footer">
+							<span class="code-meta">UTF-8 • TypeScript</span>
+							<span class="code-meta highlight">20+ Shipped Projects</span>
+						</div>
+					</div>
+
+					<div class="floating-chip chip-bottom" aria-hidden="true">
+						<span class="chip-dot purple"></span>
+						<span>Web • Mobile • Cloud</span>
+					</div>
+				</div>
 			</div>
 		</div>
 
 		<div class="scroll-indicator">
-			<a href="#about" aria-label="Scroll down">
+			<a href="#about" aria-label="Scroll down to About section">
 				<div class="mouse">
 					<div class="wheel"></div>
 				</div>
 			</a>
 		</div>
 	</section>
+
+	<!-- Tech Stack Marquee Ticker -->
+	<div class="tech-marquee-strip" aria-label="Core Technologies Ticker">
+		<div class="marquee-track">
+			<div class="marquee-group">
+				<span class="marquee-item"><span class="m-dot"></span>React.js</span>
+				<span class="marquee-item"><span class="m-dot"></span>Node.js &amp; Express</span>
+				<span class="marquee-item"><span class="m-dot"></span>Angular</span>
+				<span class="marquee-item"><span class="m-dot"></span>LLMs &amp; RAG</span>
+				<span class="marquee-item"><span class="m-dot"></span>React Native</span>
+				<span class="marquee-item"><span class="m-dot"></span>Ionic Framework</span>
+				<span class="marquee-item"><span class="m-dot"></span>Laravel &amp; PHP</span>
+				<span class="marquee-item"><span class="m-dot"></span>MongoDB</span>
+				<span class="marquee-item"><span class="m-dot"></span>PostgreSQL &amp; MySQL</span>
+				<span class="marquee-item"><span class="m-dot"></span>Firebase &amp; Supabase</span>
+				<span class="marquee-item"><span class="m-dot"></span>Google Play Billing</span>
+				<span class="marquee-item"><span class="m-dot"></span>Tailwind CSS</span>
+			</div>
+			<div class="marquee-group" aria-hidden="true">
+				<span class="marquee-item"><span class="m-dot"></span>React.js</span>
+				<span class="marquee-item"><span class="m-dot"></span>Node.js &amp; Express</span>
+				<span class="marquee-item"><span class="m-dot"></span>Angular</span>
+				<span class="marquee-item"><span class="m-dot"></span>LLMs &amp; RAG</span>
+				<span class="marquee-item"><span class="m-dot"></span>React Native</span>
+				<span class="marquee-item"><span class="m-dot"></span>Ionic Framework</span>
+				<span class="marquee-item"><span class="m-dot"></span>Laravel &amp; PHP</span>
+				<span class="marquee-item"><span class="m-dot"></span>MongoDB</span>
+				<span class="marquee-item"><span class="m-dot"></span>PostgreSQL &amp; MySQL</span>
+				<span class="marquee-item"><span class="m-dot"></span>Firebase &amp; Supabase</span>
+				<span class="marquee-item"><span class="m-dot"></span>Google Play Billing</span>
+				<span class="marquee-item"><span class="m-dot"></span>Tailwind CSS</span>
+			</div>
+		</div>
+	</div>
 
 	<!-- Main Content Area -->
 	<main class="main-container">
@@ -150,15 +313,17 @@
 
 				<div class="about-grid">
 					<div class="about-bio glass-card reveal">
-						<h3 class="bio-greeting">Hey there, I'm <span class="highlight">Arpit Singh Rajput</span></h3>
-						<p class="bio-text">
-							I am a <strong>Full Stack Developer</strong> currently working at <strong>Techbot Pvt. Ltd.</strong>, specializing in scalable 
-							web applications, mobile application engineering, and AI-driven solutions (LLMs & RAG).
-						</p>
-						<p class="bio-text">
-							My core technical strength spans across the <strong>MERN Stack</strong>, <strong>Angular</strong>, <strong>Laravel</strong>, 
-							cross-platform mobile frameworks (<strong>Ionic & React Native</strong>), and cloud/mobile publishing workflows via <strong>Google Play Console</strong>.
-						</p>
+						<div>
+							<h3 class="bio-greeting">Hey there, I'm <span class="highlight">Arpit Singh Rajput</span></h3>
+							<p class="bio-text">
+								I am a <strong>Full Stack Developer</strong> currently working at <strong>Techbot Pvt. Ltd.</strong>, specializing in scalable
+								web applications, mobile application engineering, and AI-driven solutions (LLMs &amp; RAG).
+							</p>
+							<p class="bio-text">
+								My core technical strength spans across the <strong>MERN Stack</strong>, <strong>Angular</strong>, <strong>Laravel</strong>,
+								cross-platform mobile frameworks (<strong>Ionic &amp; React Native</strong>), and cloud/mobile publishing workflows via <strong>Google Play Console</strong>.
+							</p>
+						</div>
 
 						<div class="stats-grid">
 							<div class="stat-item">
@@ -171,24 +336,24 @@
 							</div>
 							<div class="stat-item">
 								<span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
-								<span class="stat-label">Performance & Security</span>
+								<span class="stat-label">Performance &amp; Security</span>
 							</div>
 						</div>
 					</div>
 
 					<div class="about-pillars grid-2x2">
-						<div class="pillar-card glass-card reveal">
+						<div class="pillar-card glass-card reveal reveal-delayed-1">
 							<div class="pillar-icon">
 								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 									stroke-width="2">
 									<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
 								</svg>
 							</div>
-							<h4>Full Stack & Mobile</h4>
+							<h4>Full Stack &amp; Mobile</h4>
 							<p>MERN, Angular, Laravel, React Native, and Ionic cross-platform mobile app development.</p>
 						</div>
 
-						<div class="pillar-card glass-card reveal">
+						<div class="pillar-card glass-card reveal reveal-delayed-2">
 							<div class="pillar-icon">
 								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 									stroke-width="2">
@@ -196,11 +361,11 @@
 									<polygon points="12 8 8 12 12 16 16 12 12 8" />
 								</svg>
 							</div>
-							<h4>AI & RAG Engineering</h4>
+							<h4>AI &amp; RAG Engineering</h4>
 							<p>Integrating Large Language Models (LLMs), Prompt Engineering, and Retrieval-Augmented Generation solutions.</p>
 						</div>
 
-						<div class="pillar-card glass-card reveal">
+						<div class="pillar-card glass-card reveal reveal-delayed-3">
 							<div class="pillar-icon">
 								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 									stroke-width="2">
@@ -209,11 +374,11 @@
 									<line x1="12" y1="17" x2="12" y2="21" />
 								</svg>
 							</div>
-							<h4>App Publishing & Billing</h4>
+							<h4>App Publishing &amp; Billing</h4>
 							<p>Managing Android app deployments, version updates, and Google Play Billing infrastructure.</p>
 						</div>
 
-						<div class="pillar-card glass-card reveal">
+						<div class="pillar-card glass-card reveal reveal-delayed-4">
 							<div class="pillar-icon">
 								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 									stroke-width="2">
@@ -221,7 +386,7 @@
 								</svg>
 							</div>
 							<h4>Automated Data Pipelines</h4>
-							<p>IMAP mail-back automation (CAMS/KARVY), web scraping, real-time dashboards, & financial file processing.</p>
+							<p>IMAP mail-back automation (CAMS/KARVY), web scraping, real-time dashboards, &amp; financial file processing.</p>
 						</div>
 					</div>
 				</div>
@@ -269,7 +434,7 @@
 								<span class="tech-tag">Angular</span>
 								<span class="tech-tag">Ionic</span>
 								<span class="tech-tag">React Native</span>
-								<span class="tech-tag">LLMs & RAG</span>
+								<span class="tech-tag">LLMs &amp; RAG</span>
 								<span class="tech-tag">Google Play Console</span>
 								<span class="tech-tag">Google Play Billing</span>
 								<span class="tech-tag">PostgreSQL</span>
@@ -406,14 +571,14 @@
 					<div class="cert-column glass-card">
 						<div class="card-head-icon">
 							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5l9-9l-9-9l2 5l-8 4z"/></svg>
-							<h3>Certifications & Training</h3>
+							<h3>Certifications &amp; Training</h3>
 						</div>
 						<div class="cert-item">
 							<div class="cert-badge-icon">RHCSA</div>
 							<div>
 								<h4>RHCSA — RedHat Certified System Administrator</h4>
 								<p class="cert-issue">Red Hat Certified (2020)</p>
-								<p class="cert-desc">Validated proficiency in RedHat Enterprise Linux system administration, security controls & environment management.</p>
+								<p class="cert-desc">Validated proficiency in RedHat Enterprise Linux system administration, security controls &amp; environment management.</p>
 							</div>
 						</div>
 					</div>
@@ -426,32 +591,33 @@
 			<div class="container">
 				<div class="section-header reveal">
 					<span class="section-subtitle">My Technical Toolkit</span>
-					<h2 class="section-title">Skills & <span class="gradient-text">Technologies</span></h2>
+					<h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
 					<div class="title-underline"></div>
 				</div>
 
-				<div class="skills-tabs reveal">
-					<button class="skill-tab-btn active" data-tab="all">All Skills</button>
-					<button class="skill-tab-btn" data-tab="frontend">Frontend</button>
-					<button class="skill-tab-btn" data-tab="backend">Backend</button>
-					<button class="skill-tab-btn" data-tab="mobile">Mobile</button>
-					<button class="skill-tab-btn" data-tab="ai">AI & Cloud</button>
-					<button class="skill-tab-btn" data-tab="database">Databases</button>
-					<button class="skill-tab-btn" data-tab="tools">Tools</button>
+				<div class="skills-tabs reveal" role="tablist" aria-label="Filter skills by category">
+					<button type="button" class="skill-tab-btn active" data-tab="all">All Skills</button>
+					<button type="button" class="skill-tab-btn" data-tab="frontend">Frontend</button>
+					<button type="button" class="skill-tab-btn" data-tab="backend">Backend</button>
+					<button type="button" class="skill-tab-btn" data-tab="mobile">Mobile</button>
+					<button type="button" class="skill-tab-btn" data-tab="ai">AI &amp; Cloud</button>
+					<button type="button" class="skill-tab-btn" data-tab="database">Databases</button>
+					<button type="button" class="skill-tab-btn" data-tab="tools">Tools</button>
 				</div>
 
 				<div class="skills-grid" id="skills-grid">
 					<!-- Frontend -->
 					<div class="skill-card glass-card reveal" data-category="frontend">
 						<div class="skill-head">
-							<div class="skill-icon-badge react-badge">React</div>
+							<div class="skill-icon-badge react-badge">Re</div>
 							<div class="skill-info">
 								<h5>React.js</h5>
 								<span class="skill-level">Expert</span>
 							</div>
+							<span class="skill-percent">92%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 92%"></div>
+							<div class="skill-progress-bar" data-width="92%"></div>
 						</div>
 					</div>
 
@@ -462,22 +628,24 @@
 								<h5>Angular Framework</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">85%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 85%"></div>
+							<div class="skill-progress-bar" data-width="85%"></div>
 						</div>
 					</div>
 
 					<div class="skill-card glass-card reveal" data-category="frontend">
 						<div class="skill-head">
-							<div class="skill-icon-badge next-badge">Next</div>
+							<div class="skill-icon-badge next-badge">Nx</div>
 							<div class="skill-info">
 								<h5>Next.js</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">82%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 82%"></div>
+							<div class="skill-progress-bar" data-width="82%"></div>
 						</div>
 					</div>
 
@@ -485,12 +653,13 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge tailwind-badge">TW</div>
 							<div class="skill-info">
-								<h5>Tailwind CSS & Bootstrap</h5>
+								<h5>Tailwind CSS &amp; Bootstrap</h5>
 								<span class="skill-level">Expert</span>
 							</div>
+							<span class="skill-percent">90%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 90%"></div>
+							<div class="skill-progress-bar" data-width="90%"></div>
 						</div>
 					</div>
 
@@ -501,23 +670,25 @@
 								<h5>JavaScript (ES6+)</h5>
 								<span class="skill-level">Expert</span>
 							</div>
+							<span class="skill-percent">94%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 94%"></div>
+							<div class="skill-progress-bar" data-width="94%"></div>
 						</div>
 					</div>
 
 					<!-- Backend -->
 					<div class="skill-card glass-card reveal" data-category="backend">
 						<div class="skill-head">
-							<div class="skill-icon-badge node-badge">Node</div>
+							<div class="skill-icon-badge node-badge">Nd</div>
 							<div class="skill-info">
-								<h5>Node.js & Express.js</h5>
+								<h5>Node.js &amp; Express.js</h5>
 								<span class="skill-level">Expert</span>
 							</div>
+							<span class="skill-percent">90%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 90%"></div>
+							<div class="skill-progress-bar" data-width="90%"></div>
 						</div>
 					</div>
 
@@ -525,12 +696,13 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge php-badge">PHP</div>
 							<div class="skill-info">
-								<h5>PHP & Laravel</h5>
+								<h5>PHP &amp; Laravel</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">88%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 88%"></div>
+							<div class="skill-progress-bar" data-width="88%"></div>
 						</div>
 					</div>
 
@@ -538,12 +710,13 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge api-badge">API</div>
 							<div class="skill-info">
-								<h5>RESTful APIs & JWT Auth</h5>
+								<h5>RESTful APIs &amp; JWT Auth</h5>
 								<span class="skill-level">Expert</span>
 							</div>
+							<span class="skill-percent">92%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 92%"></div>
+							<div class="skill-progress-bar" data-width="92%"></div>
 						</div>
 					</div>
 
@@ -555,22 +728,24 @@
 								<h5>React Native</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">84%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 84%"></div>
+							<div class="skill-progress-bar" data-width="84%"></div>
 						</div>
 					</div>
 
 					<div class="skill-card glass-card reveal" data-category="mobile">
 						<div class="skill-head">
-							<div class="skill-icon-badge angular-badge">Ionic</div>
+							<div class="skill-icon-badge angular-badge">Io</div>
 							<div class="skill-info">
 								<h5>Ionic Framework</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">82%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 82%"></div>
+							<div class="skill-progress-bar" data-width="82%"></div>
 						</div>
 					</div>
 
@@ -579,25 +754,27 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge tool-badge">AI</div>
 							<div class="skill-info">
-								<h5>LLMs & RAG Solutions</h5>
+								<h5>LLMs &amp; RAG Solutions</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">85%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 85%"></div>
+							<div class="skill-progress-bar" data-width="85%"></div>
 						</div>
 					</div>
 
 					<div class="skill-card glass-card reveal" data-category="ai">
 						<div class="skill-head">
-							<div class="skill-icon-badge api-badge">Prompt</div>
+							<div class="skill-icon-badge api-badge">PE</div>
 							<div class="skill-info">
 								<h5>Prompt Engineering</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">88%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 88%"></div>
+							<div class="skill-progress-bar" data-width="88%"></div>
 						</div>
 					</div>
 
@@ -609,9 +786,10 @@
 								<h5>MongoDB</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">86%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 86%"></div>
+							<div class="skill-progress-bar" data-width="86%"></div>
 						</div>
 					</div>
 
@@ -619,12 +797,13 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge mysql-badge">SQL</div>
 							<div class="skill-info">
-								<h5>MySQL & PostgreSQL</h5>
+								<h5>MySQL &amp; PostgreSQL</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">86%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 86%"></div>
+							<div class="skill-progress-bar" data-width="86%"></div>
 						</div>
 					</div>
 
@@ -632,26 +811,28 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge firebase-badge">FB</div>
 							<div class="skill-info">
-								<h5>Firebase & Supabase</h5>
+								<h5>Firebase &amp; Supabase</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">88%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 88%"></div>
+							<div class="skill-progress-bar" data-width="88%"></div>
 						</div>
 					</div>
 
 					<!-- Tools -->
 					<div class="skill-card glass-card reveal" data-category="tools">
 						<div class="skill-head">
-							<div class="skill-icon-badge git-badge">Play</div>
+							<div class="skill-icon-badge git-badge">GP</div>
 							<div class="skill-info">
-								<h5>Google Play Console & Billing</h5>
+								<h5>Google Play Console &amp; Billing</h5>
 								<span class="skill-level">Advanced</span>
 							</div>
+							<span class="skill-percent">82%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 82%"></div>
+							<div class="skill-progress-bar" data-width="82%"></div>
 						</div>
 					</div>
 
@@ -659,19 +840,20 @@
 						<div class="skill-head">
 							<div class="skill-icon-badge git-badge">Git</div>
 							<div class="skill-info">
-								<h5>Git & GitHub</h5>
+								<h5>Git &amp; GitHub</h5>
 								<span class="skill-level">Expert</span>
 							</div>
+							<span class="skill-percent">90%</span>
 						</div>
 						<div class="skill-progress-bg">
-							<div class="skill-progress-bar" style="width: 90%"></div>
+							<div class="skill-progress-bar" data-width="90%"></div>
 						</div>
 					</div>
 				</div>
 
 				<!-- Additional Capabilities Tag Cloud -->
 				<div class="tools-summary glass-card reveal">
-					<h4>Tools, Utilities & Protocols I Work With:</h4>
+					<h4>Tools, Utilities &amp; Protocols I Work With:</h4>
 					<div class="tag-cloud">
 						<span class="tag">Google Play Console</span>
 						<span class="tag">Google Play Billing</span>
@@ -703,20 +885,31 @@
 					<div class="title-underline"></div>
 				</div>
 
-				<div class="project-filters reveal">
-					<button class="filter-btn active" data-filter="all">All Projects</button>
-					<button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-					<button class="filter-btn" data-filter="webgame">Web Games</button>
-					<button class="filter-btn" data-filter="php">PHP & MySQL</button>
+				<div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
+					<button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+					<button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+					<button type="button" class="filter-btn" data-filter="webgame">Web Games</button>
+					<button type="button" class="filter-btn" data-filter="php">PHP &amp; MySQL</button>
 				</div>
 
 				<div class="projects-grid">
 					<!-- Project 1: MindFlip Game -->
-					<div class="project-card glass-card reveal" data-category="webgame">
+					<article class="project-card glass-card reveal" data-category="webgame"
+						data-project-title="MindFlip - Multiplayer Memory Game"
+						data-project-category="Web Game / JavaScript"
+						data-project-img="assets/mindflip.png"
+						data-project-url="https://mind-game-3lfw.vercel.app/"
+						data-project-desc="An engaging multiplayer memory puzzle web game engineered with vanilla DOM manipulation, smooth state transitions, countdown timer mechanics, and responsive element animations."
+						data-project-highlights="Play-with-friends multiplayer mode|Zero-dependency vanilla JS state engine|Responsive animated card flips &amp; timer|Deployed globally on Vercel"
+						data-project-tech="JavaScript,HTML5/CSS3,Vercel">
 						<div class="project-img-wrapper">
 							<img src="assets/mindflip.png" alt="MindFlip Web Game" loading="lazy">
+							<span class="project-live-pill"><span class="pulse-dot mini"></span>Live</span>
 							<div class="project-overlay">
-								<a href="https://mind-game-3lfw.vercel.app/" target="_blank" rel="noopener"
+								<button type="button" class="btn btn-sm btn-glass project-quickview-btn">
+									<span>Quick View</span>
+								</button>
+								<a href="https://mind-game-3lfw.vercel.app/" target="_blank" rel="noopener noreferrer"
 									class="btn btn-sm btn-primary">
 									<span>Live Preview</span>
 									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -740,18 +933,30 @@
 								<span class="tech-tag">Vercel</span>
 							</div>
 							<div class="project-footer">
-								<a href="https://mind-game-3lfw.vercel.app/" target="_blank" rel="noopener"
+								<a href="https://mind-game-3lfw.vercel.app/" target="_blank" rel="noopener noreferrer"
 									class="project-link">Visit Application &rarr;</a>
+								<button type="button" class="project-detail-trigger project-quickview-btn">Details</button>
 							</div>
 						</div>
-					</div>
+					</article>
 
 					<!-- Project 2: Movie Review Platform -->
-					<div class="project-card glass-card reveal" data-category="fullstack">
+					<article class="project-card glass-card reveal" data-category="fullstack"
+						data-project-title="CineReview - Movie Review & Ratings"
+						data-project-category="Full Stack Web App"
+						data-project-img="assets/image.png"
+						data-project-url="https://myresume-e939a.web.app"
+						data-project-desc="A full-featured movie review portal integrating RESTful APIs for real-time movie metadata, Firebase authentication, user comments, and dynamic ratings."
+						data-project-highlights="Real-time movie catalog (Released, Popular, Top Rated, Upcoming)|Firebase Auth user profiles &amp; persistent reviews|Responsive React &amp; Bootstrap UI|Hosted on Firebase Hosting"
+						data-project-tech="React,Firebase,Bootstrap,REST API">
 						<div class="project-img-wrapper">
 							<img src="assets/image.png" alt="Movie Review Web Application" loading="lazy">
+							<span class="project-live-pill"><span class="pulse-dot mini"></span>Live</span>
 							<div class="project-overlay">
-								<a href="https://myresume-e939a.web.app" target="_blank" rel="noopener"
+								<button type="button" class="btn btn-sm btn-glass project-quickview-btn">
+									<span>Quick View</span>
+								</button>
+								<a href="https://myresume-e939a.web.app" target="_blank" rel="noopener noreferrer"
 									class="btn btn-sm btn-primary">
 									<span>Live Preview</span>
 									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -764,7 +969,7 @@
 						</div>
 						<div class="project-content">
 							<div class="project-category">Full Stack Web App</div>
-							<h3 class="project-title">CineReview - Movie Review & Ratings</h3>
+							<h3 class="project-title">CineReview - Movie Review &amp; Ratings</h3>
 							<p class="project-desc">
 								A full-featured movie review portal integrating RESTful APIs for real-time movie
 								metadata, Firebase authentication, user comments, and dynamic ratings.
@@ -775,18 +980,30 @@
 								<span class="tech-tag">Bootstrap</span>
 							</div>
 							<div class="project-footer">
-								<a href="https://myresume-e939a.web.app" target="_blank" rel="noopener"
+								<a href="https://myresume-e939a.web.app" target="_blank" rel="noopener noreferrer"
 									class="project-link">Visit Application &rarr;</a>
+								<button type="button" class="project-detail-trigger project-quickview-btn">Details</button>
 							</div>
 						</div>
-					</div>
+					</article>
 
 					<!-- Project 3: Fiscal Autonomy -->
-					<div class="project-card glass-card reveal" data-category="php">
+					<article class="project-card glass-card reveal" data-category="php"
+						data-project-title="Fiscal Autonomy Services Portal"
+						data-project-category="Corporate / Financial Service"
+						data-project-img="assets/fiscal-autonomy.svg"
+						data-project-url="https://fiscalautonomy.com"
+						data-project-desc="Complete corporate financial web solution featuring a dynamic admin panel, secure payment gateway integration, animated UI components, SEO optimization, and MySQL database architecture."
+						data-project-highlights="Custom PHP &amp; MySQL admin dashboard|Secure online payment gateway integration|Technical &amp; on-page SEO architecture|High-converting corporate financial UI"
+						data-project-tech="PHP,MySQL,Payment Gateway,SEO">
 						<div class="project-img-wrapper">
-							<img src="assets/bgr.png" alt="Fiscal Autonomy Platform" loading="lazy">
+							<img src="assets/fiscal-autonomy.svg" alt="Fiscal Autonomy Platform Preview" loading="lazy">
+							<span class="project-live-pill"><span class="pulse-dot mini"></span>Live</span>
 							<div class="project-overlay">
-								<a href="https://fiscalautonomy.com" target="_blank" rel="noopener"
+								<button type="button" class="btn btn-sm btn-glass project-quickview-btn">
+									<span>Quick View</span>
+								</button>
+								<a href="https://fiscalautonomy.com" target="_blank" rel="noopener noreferrer"
 									class="btn btn-sm btn-primary">
 									<span>Live Preview</span>
 									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -810,18 +1027,30 @@
 								<span class="tech-tag">Payment Gateway</span>
 							</div>
 							<div class="project-footer">
-								<a href="https://fiscalautonomy.com" target="_blank" rel="noopener"
+								<a href="https://fiscalautonomy.com" target="_blank" rel="noopener noreferrer"
 									class="project-link">Visit Application &rarr;</a>
+								<button type="button" class="project-detail-trigger project-quickview-btn">Details</button>
 							</div>
 						</div>
-					</div>
+					</article>
 
 					<!-- Project 4: Music Visualizer -->
-					<div class="project-card glass-card reveal" data-category="fullstack">
+					<article class="project-card glass-card reveal" data-category="fullstack"
+						data-project-title="Music Visualizer Studio"
+						data-project-category="Audio & Canvas Web App"
+						data-project-img="assets/image2.png"
+						data-project-url="https://music-visualizer-ca953.web.app"
+						data-project-desc="Interactive web application featuring real-time HTML5 canvas audio visualization, video export, custom color theme controls, and multiple frequency spectrum rendering modes."
+						data-project-highlights="6 live visualizers: Bars, Radial, Wave, Particles, Blob &amp; Grid|Web Audio API real-time FFT spectrum analysis|Direct in-browser video recording &amp; export|Custom color theme studio controls"
+						data-project-tech="JavaScript,HTML5 Canvas,Web Audio API,Video Export,Firebase">
 						<div class="project-img-wrapper">
 							<img src="assets/image2.png" alt="Music Visualizer Web Application" loading="lazy">
+							<span class="project-live-pill"><span class="pulse-dot mini"></span>Live</span>
 							<div class="project-overlay">
-								<a href="https://music-visualizer-ca953.web.app" target="_blank" rel="noopener"
+								<button type="button" class="btn btn-sm btn-glass project-quickview-btn">
+									<span>Quick View</span>
+								</button>
+								<a href="https://music-visualizer-ca953.web.app" target="_blank" rel="noopener noreferrer"
 									class="btn btn-sm btn-primary">
 									<span>Live Preview</span>
 									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -833,7 +1062,7 @@
 							</div>
 						</div>
 						<div class="project-content">
-							<div class="project-category">Audio & Canvas Web App</div>
+							<div class="project-category">Audio &amp; Canvas Web App</div>
 							<h3 class="project-title">Music Visualizer Studio</h3>
 							<p class="project-desc">
 								Interactive web application featuring real-time HTML5 canvas audio visualization, video export, custom color theme controls, and frequency spectrum rendering.
@@ -846,12 +1075,12 @@
 								<span class="tech-tag">Firebase</span>
 							</div>
 							<div class="project-footer">
-								<a href="https://music-visualizer-ca953.web.app" target="_blank" rel="noopener"
+								<a href="https://music-visualizer-ca953.web.app" target="_blank" rel="noopener noreferrer"
 									class="project-link">Visit Application &rarr;</a>
+								<button type="button" class="project-detail-trigger project-quickview-btn">Details</button>
 							</div>
 						</div>
-					</div>
-
+					</article>
 				</div>
 			</div>
 		</section>
@@ -868,7 +1097,7 @@
 				<div class="contact-grid">
 					<!-- Contact Info Column -->
 					<div class="contact-info-wrapper reveal">
-						<div class="info-card glass-card">
+						<div class="info-card glass-card info-card-copyable">
 							<div class="info-icon">
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 									stroke-width="2">
@@ -882,6 +1111,14 @@
 								<a href="mailto:arpitsinghrajput34@gmail.com"
 									class="info-value">arpitsinghrajput34@gmail.com</a>
 							</div>
+							<button type="button" class="icon-copy-btn" data-copy-email="arpitsinghrajput34@gmail.com"
+								aria-label="Copy email address" title="Copy Email">
+								<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+									stroke-width="2">
+									<rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+									<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+								</svg>
+							</button>
 						</div>
 
 						<div class="info-card glass-card">
@@ -908,7 +1145,7 @@
 							</div>
 							<div class="info-details">
 								<h5>Work Availability</h5>
-								<span class="info-value">Full-Time Roles & High-Impact Freelance</span>
+								<span class="info-value">Full-Time Roles &amp; High-Impact Freelance</span>
 							</div>
 						</div>
 
@@ -929,14 +1166,21 @@
 					<!-- Contact Form Column -->
 					<div class="contact-form-wrapper glass-card reveal">
 						<h3 class="form-title">Send Me A Message</h3>
-						<p class="form-subtitle">Have a project in mind or want to discuss opportunities? Drop a message
-							below!</p>
+						<p class="form-subtitle">Have a project in mind or want to discuss opportunities? Pick a topic
+							and drop a message below!</p>
+
+						<div class="topic-selector" role="group" aria-label="Select inquiry topic">
+							<button type="button" class="topic-chip active" data-topic="Full-Time Role">Full-Time Role</button>
+							<button type="button" class="topic-chip" data-topic="Freelance Project">Freelance Project</button>
+							<button type="button" class="topic-chip" data-topic="AI / RAG Build">AI / RAG Build</button>
+							<button type="button" class="topic-chip" data-topic="General Inquiry">General Inquiry</button>
+						</div>
 
 						<form id="contactForm" class="contact-form" novalidate>
 							<div class="form-group">
 								<label for="email" class="form-label">Your Email</label>
 								<input type="email" id="email" class="form-input" placeholder="name@example.com"
-									required>
+									autocomplete="email" required>
 								<span class="input-focus-border"></span>
 							</div>
 
@@ -948,15 +1192,15 @@
 							</div>
 
 							<button type="submit" id="send" class="btn btn-primary btn-block btn-glow">
-								<span>Send Message</span>
-								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-									stroke-width="2">
+								<span class="btn-label">Send Message</span>
+								<svg class="btn-send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+									stroke="currentColor" stroke-width="2">
 									<line x1="22" y1="2" x2="11" y2="13" />
 									<polygon points="22 2 15 22 11 13 2 9 22 2" />
 								</svg>
 							</button>
 
-							<div id="send-mess" class="form-response-msg"></div>
+							<div id="send-mess" class="form-response-msg" role="status" aria-live="polite"></div>
 						</form>
 					</div>
 				</div>
@@ -983,18 +1227,90 @@
 				<a href="#works">Works</a>
 				<a href="#contact">Contact</a>
 			</div>
+
+			<div class="footer-shortcut-hint">
+				<button type="button" class="footer-cmd-btn" id="footerCmdTrigger">
+					Press <kbd>⌘K</kbd> for Quick Actions
+				</button>
+			</div>
 		</div>
 	</footer>
 
-	<!-- Back To Top Button -->
+	<!-- Project Quick-View Modal -->
+	<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle"
+		hidden>
+		<div class="modal-card glass-card">
+			<button type="button" class="modal-close-btn" id="closeProjectModal" aria-label="Close project preview">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<line x1="18" y1="6" x2="6" y2="18" />
+					<line x1="6" y1="6" x2="18" y2="18" />
+				</svg>
+			</button>
+			<div class="modal-media">
+				<img id="modalProjectImg" src="" alt="Project Preview">
+			</div>
+			<div class="modal-body">
+				<span class="project-category" id="modalProjectCategory"></span>
+				<h3 class="modal-title" id="modalProjectTitle"></h3>
+				<p class="modal-desc" id="modalProjectDesc"></p>
+				<div class="modal-highlights-wrap">
+					<h4>Key Highlights</h4>
+					<ul class="modal-highlights" id="modalProjectHighlights"></ul>
+				</div>
+				<div class="project-tech" id="modalProjectTech"></div>
+				<div class="modal-actions">
+					<a href="#" target="_blank" rel="noopener noreferrer" id="modalProjectUrl"
+						class="btn btn-primary btn-glow">
+						<span>Open Live Application</span>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="2">
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+						</svg>
+					</a>
+					<button type="button" class="btn btn-glass" id="modalDismissBtn">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Quick Command Palette (Cmd/Ctrl + K) -->
+	<div class="modal-backdrop cmd-backdrop" id="commandPalette" role="dialog" aria-modal="true"
+		aria-label="Quick Command Palette" hidden>
+		<div class="cmd-card glass-card">
+			<div class="cmd-search-wrap">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<circle cx="11" cy="11" r="8" />
+					<path d="M21 21l-4.35-4.35" />
+				</svg>
+				<input type="text" id="cmdInput" class="cmd-input"
+					placeholder="Jump to section, copy email, download CV, switch theme..." autocomplete="off">
+				<kbd class="cmd-esc">ESC</kbd>
+			</div>
+			<ul class="cmd-list" id="cmdList" role="listbox"></ul>
+			<div class="cmd-footer">
+				<span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+				<span><kbd>↵</kbd> Select</span>
+				<span><kbd>ESC</kbd> Close</span>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast Notifications -->
+	<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+	<!-- Back To Top Button with Circular Scroll Progress -->
 	<a href="#home" id="backToTop" class="back-to-top" aria-label="Back to top">
-		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+		<svg class="progress-ring" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+			<circle class="progress-ring-bg" cx="26" cy="26" r="23" />
+			<circle class="progress-ring-circle" id="backToTopRing" cx="26" cy="26" r="23" />
+		</svg>
+		<svg class="btt-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+			stroke-width="2.5">
 			<path d="M18 15l-6-6-6 6" />
 		</svg>
 	</a>
 
 	<!-- Scripts -->
-	<script src="js/jquery.min.js"></script>
 	<script src="js/main.js"></script>
 </body>
 
